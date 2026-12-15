@@ -61,7 +61,7 @@ articles.jsonl ──────────────► popular_articles.js
 
 ```text
 .
-├── <主程式>.py              # 爬蟲與四種 CLI 分析功能（repo 內唯一的 .py 主程式）
+├── ptt_stock_crawler.py              # 爬蟲與四種 CLI 分析功能
 ├── eval.py                  # 輸出格式比對／驗證工具
 ├── articles.jsonl           # 2025 年全年文章索引（實際爬取產出）
 ├── popular_articles.jsonl   # 2025 年推爆文章索引（62 篇）
@@ -75,20 +75,20 @@ articles.jsonl ──────────────► popular_articles.js
 pip install -r requirements.txt
 ```
 
-以下 `<主程式>.py` 請替換為 repo 內主程式的實際檔名（或自行改名為 `main.py` 後使用）：
+執行方式：
 
 ```bash
 # 1. 爬取 2025 年全年文章索引
-python <主程式>.py crawl
+python ptt_stock_crawler.py crawl
 
 # 2. 推／噓文統計（日期格式 MMDD）
-python <主程式>.py push 0304 0430
+python ptt_stock_crawler.py push 0304 0430
 
 # 3. 推爆文章與圖片 URL 統計
-python <主程式>.py popular 0401 0731
+python ptt_stock_crawler.py popular 0401 0731
 
 # 4. 關鍵字檢索（範例：台股）
-python <主程式>.py keyword 0601 0631 台股
+python ptt_stock_crawler.py keyword 0601 0631 台股
 ```
 
 `push`、`popular`、`keyword` 的結果寫入 `outputs/` 目錄。`eval.py` 可用於比對輸出格式：`python eval.py 2025_answer outputs`（需自行準備參考答案目錄）。
